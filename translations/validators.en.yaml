@@ -1,0 +1,52 @@
+# Validation constraint (Assert) error messages, in English
+categorie:
+    nom:
+        not_blank: The category name is required.
+        min: The name must be at least {{ limit }} characters long.
+        max: The name cannot be longer than {{ limit }} characters.
+        unique: This category already exists.
+
+evenement:
+    titre:
+        not_blank: The title is required.
+        min: The title must be at least {{ limit }} characters long.
+        max: The title cannot be longer than {{ limit }} characters.
+    description:
+        not_blank: The description is required.
+        min: The description must be at least {{ limit }} characters long.
+    date:
+        not_null: The event date is required.
+    lieu:
+        not_blank: The venue is required.
+        max: The venue cannot be longer than {{ limit }} characters.
+    nb_places:
+        not_null: The number of seats is required.
+        positive: The number of seats must be greater than zero.
+    prix:
+        not_null: The price is required.
+        positive_or_zero: The price cannot be negative.
+    categorie:
+        not_null: Please choose a category.
+
+reservation:
+    nb_places:
+        not_null: Enter the number of seats to book.
+        positive: You must book at least one seat.
+
+utilisateur:
+    nom:
+        not_blank: The last name is required.
+        max: The last name cannot be longer than {{ limit }} characters.
+    prenom:
+        not_blank: The first name is required.
+        max: The first name cannot be longer than {{ limit }} characters.
+    email:
+        not_blank: The email address is required.
+        invalid: The email address "{{ value }}" is not valid.
+        max: The email address cannot be longer than {{ limit }} characters.
+        unique: An account already exists with this email address.
+    password:
+        not_blank: The password is required.
+        min: The password must be at least {{ limit }} characters long.
+        regex: The password must contain at least one letter and one digit.
+        mismatch: The two passwords do not match.

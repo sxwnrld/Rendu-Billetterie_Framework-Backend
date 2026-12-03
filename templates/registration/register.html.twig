@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'inscription.titre'|trans }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">{{ 'inscription.titre'|trans }}</h1>
+
+                {# Le rendu des champs utilise le thème de formulaire défini dans twig.yaml #}
+                {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
+                    <div class="row">
+                        <div class="col-sm-6">{{ form_row(registrationForm.prenom) }}</div>
+                        <div class="col-sm-6">{{ form_row(registrationForm.nom) }}</div>
+                    </div>
+                    {{ form_row(registrationForm.email) }}
+                    {{ form_row(registrationForm.plainPassword.first) }}
+                    {{ form_row(registrationForm.plainPassword.second) }}
+
+                    <button type="submit" class="btn btn-primary w-100">{{ 'inscription.bouton'|trans }}</button>
+                {{ form_end(registrationForm) }}
+
+                <p class="text-center mt-3 mb-0 small">
+                    {{ 'inscription.deja_inscrit'|trans }}
+                    <a href="{{ path('app_login') }}">{{ 'nav.connexion'|trans }}</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

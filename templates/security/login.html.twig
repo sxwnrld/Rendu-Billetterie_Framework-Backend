@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'connexion.titre'|trans }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">{{ 'connexion.titre'|trans }}</h1>
+
+                {# Erreur d'authentification, traduite grâce au domaine « security » de Symfony #}
+                {% if error %}
+                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
+
+                <form method="post" action="{{ path('app_login') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">{{ 'utilisateur.email'|trans }}</label>
+                        <input type="email" value="{{ last_username }}" name="_username" id="username"
+                               class="form-control" autocomplete="email" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">{{ 'utilisateur.password'|trans }}</label>
+                        <input type="password" name="_password" id="password"
+                               class="form-control" autocomplete="current-password" required>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="_remember_me" id="remember_me" class="form-check-input">
+                        <label for="remember_me" class="form-check-label">{{ 'connexion.se_souvenir'|trans }}</label>
+                    </div>
+
+                    {# Jeton CSRF vérifié par le pare-feu #}
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                    <button class="btn btn-primary w-100" type="submit">{{ 'connexion.bouton'|trans }}</button>
+                </form>
+
+                <p class="text-center mt-3 mb-0 small">
+                    {{ 'connexion.pas_de_compte'|trans }}
+                    <a href="{{ path('app_register') }}">{{ 'nav.inscription'|trans }}</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

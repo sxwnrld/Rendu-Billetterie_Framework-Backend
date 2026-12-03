@@ -17,6 +17,31 @@
             </ul>
 
             <ul class="navbar-nav">
+                {% if is_granted('IS_AUTHENTICATED') %}
+                    {# Menu de l'internaute connecté #}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ app.user.nomComplet }}
+                            {% if is_granted('ROLE_SUPER_ADMIN') %}
+                                <span class="badge text-bg-danger ms-1">{{ 'role.super_admin'|trans }}</span>
+                            {% elseif is_granted('ROLE_ADMIN') %}
+                                <span class="badge text-bg-warning ms-1">{{ 'role.admin'|trans }}</span>
+                            {% endif %}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ path('app_logout') }}">{{ 'nav.deconnexion'|trans }}</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    {# Liens réservés aux visiteurs non connectés #}
+                    <li class="nav-item">
+                        <a class="nav-link {{ route == 'app_login' ? 'active' }}" href="{{ path('app_login') }}">{{ 'nav.connexion'|trans }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ route == 'app_register' ? 'active' }}" href="{{ path('app_register') }}">{{ 'nav.inscription'|trans }}</a>
+                    </li>
+                {% endif %}
+
                 {# Sélecteur de langue : recharge la page courante dans l'autre langue #}
                 {% if route %}
                     <li class="nav-item dropdown">

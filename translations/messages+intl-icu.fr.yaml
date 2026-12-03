@@ -9,6 +9,13 @@ langue:
 nav:
     menu: Ouvrir le menu
     accueil: Accueil
+    connexion: Connexion
+    inscription: Inscription
+    deconnexion: Déconnexion
+
+role:
+    admin: Admin
+    super_admin: Super admin
 
 action:
     fermer: Fermer
@@ -18,3 +25,30 @@ footer:
 
 accueil:
     titre: Événements à venir
+
+connexion:
+    titre: Connexion
+    bouton: Se connecter
+    se_souvenir: Se souvenir de moi
+    pas_de_compte: Pas encore de compte ?
+
+inscription:
+    titre: Créer un compte
+    bouton: S’inscrire
+    deja_inscrit: Déjà inscrit ?
+
+# Libellés des champs de formulaire
+utilisateur:
+    prenom: Prénom
+    nom: Nom
+    email: Adresse email
+    password: Mot de passe
+    password_confirmation: Confirmation du mot de passe
+    password_aide: Au moins 8 caractères, dont une lettre et un chiffre.
+
+# Messages flash
+flash:
+    inscription:
+        succes: Bienvenue ! Votre compte a bien été créé.
+    formulaire:
+        erreur: Le formulaire contient des erreurs, merci de les corriger.

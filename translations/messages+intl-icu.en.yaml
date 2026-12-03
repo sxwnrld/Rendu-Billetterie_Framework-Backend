@@ -9,6 +9,13 @@ langue:
 nav:
     menu: Open menu
     accueil: Home
+    connexion: Log in
+    inscription: Sign up
+    deconnexion: Log out
+
+role:
+    admin: Admin
+    super_admin: Super admin
 
 action:
     fermer: Close
@@ -18,3 +25,30 @@ footer:
 
 accueil:
     titre: Upcoming events
+
+connexion:
+    titre: Log in
+    bouton: Log in
+    se_souvenir: Remember me
+    pas_de_compte: No account yet?
+
+inscription:
+    titre: Create an account
+    bouton: Sign up
+    deja_inscrit: Already registered?
+
+# Form field labels
+utilisateur:
+    prenom: First name
+    nom: Last name
+    email: Email address
+    password: Password
+    password_confirmation: Confirm password
+    password_aide: At least 8 characters, including a letter and a digit.
+
+# Flash messages
+flash:
+    inscription:
+        succes: Welcome! Your account has been created.
+    formulaire:
+        erreur: The form contains errors, please correct them.

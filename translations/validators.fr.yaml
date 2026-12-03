@@ -1,0 +1,52 @@
+# Messages d'erreur des contraintes de validation (Assert), en français
+categorie:
+    nom:
+        not_blank: Le nom de la catégorie est obligatoire.
+        min: Le nom doit contenir au moins {{ limit }} caractères.
+        max: Le nom ne peut pas dépasser {{ limit }} caractères.
+        unique: Cette catégorie existe déjà.
+
+evenement:
+    titre:
+        not_blank: Le titre est obligatoire.
+        min: Le titre doit contenir au moins {{ limit }} caractères.
+        max: Le titre ne peut pas dépasser {{ limit }} caractères.
+    description:
+        not_blank: La description est obligatoire.
+        min: La description doit contenir au moins {{ limit }} caractères.
+    date:
+        not_null: La date de l’événement est obligatoire.
+    lieu:
+        not_blank: Le lieu est obligatoire.
+        max: Le lieu ne peut pas dépasser {{ limit }} caractères.
+    nb_places:
+        not_null: Le nombre de places est obligatoire.
+        positive: Le nombre de places doit être supérieur à zéro.
+    prix:
+        not_null: Le prix est obligatoire.
+        positive_or_zero: Le prix ne peut pas être négatif.
+    categorie:
+        not_null: Veuillez choisir une catégorie.
+
+reservation:
+    nb_places:
+        not_null: Indiquez le nombre de places à réserver.
+        positive: Vous devez réserver au moins une place.
+
+utilisateur:
+    nom:
+        not_blank: Le nom est obligatoire.
+        max: Le nom ne peut pas dépasser {{ limit }} caractères.
+    prenom:
+        not_blank: Le prénom est obligatoire.
+        max: Le prénom ne peut pas dépasser {{ limit }} caractères.
+    email:
+        not_blank: L’adresse email est obligatoire.
+        invalid: L’adresse email « {{ value }} » n’est pas valide.
+        max: L’adresse email ne peut pas dépasser {{ limit }} caractères.
+        unique: Un compte existe déjà avec cette adresse email.
+    password:
+        not_blank: Le mot de passe est obligatoire.
+        min: Le mot de passe doit contenir au moins {{ limit }} caractères.
+        regex: Le mot de passe doit contenir au moins une lettre et un chiffre.
+        mismatch: Les deux mots de passe ne correspondent pas.
