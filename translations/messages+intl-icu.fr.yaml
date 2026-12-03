@@ -19,6 +19,7 @@ role:
 
 action:
     fermer: Fermer
+    retour_liste: Retour aux événements
 
 footer:
     texte: "© {annee} Billetterie — réservez vos événements en ligne"
@@ -33,6 +34,12 @@ accueil:
 evenement:
     affiche_de: "Affiche de « {titre} »"
     gratuit: Gratuit
+    passe: Événement passé
+    par_place: par place
+    description: Description
+    places_restantes: "{places, plural, =0 {Aucune place restante} one {# place restante} other {# places restantes}}"
+    sur_total: "sur {total, plural, one {# place} other {# places}}"
+    connexion_pour_reserver: pour réserver vos places.
 
 connexion:
     titre: Connexion

@@ -4,7 +4,7 @@
     <div class="card-body">
         <span class="badge text-bg-secondary mb-2">{{ evenement.categorie.nom }}</span>
         <h2 class="h5 card-title">
-            <a href="#" class="stretched-link text-decoration-none text-reset">{{ evenement.titre }}</a>
+            <a href="{{ path('app_evenement_show', {id: evenement.id}) }}" class="stretched-link text-decoration-none text-reset">{{ evenement.titre }}</a>
         </h2>
         <p class="card-text small text-body-secondary mb-1">
             📅 {{ evenement.dateEvenement|format_datetime('full', 'short') }}

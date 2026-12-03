@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ evenement.titre }}{% endblock %}
+
+{% block body %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">{{ 'nav.accueil'|trans }}</a></li>
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_home', {categorie: evenement.categorie.id}) }}">{{ evenement.categorie.nom }}</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">{{ evenement.titre }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        {# Affiche #}
+        <div class="col-md-5">
+            {% include 'evenement/_affiche.html.twig' with {evenement: evenement, classe: 'img-fluid rounded shadow-sm w-100 affiche-carte'} only %}
+        </div>
+
+        {# Informations et disponibilité #}
+        <div class="col-md-7">
+            <span class="badge text-bg-secondary mb-2">{{ evenement.categorie.nom }}</span>
+            {% if evenement.passe %}
+                <span class="badge text-bg-dark mb-2">{{ 'evenement.passe'|trans }}</span>
+            {% endif %}
+            <h1>{{ evenement.titre }}</h1>
+
+            <ul class="list-unstyled fs-5 my-3">
+                <li>📅 {{ evenement.dateEvenement|format_datetime('full', 'short') }}</li>
+                <li>📍 {{ evenement.lieu }}</li>
+                <li>💶 {% include 'evenement/_prix.html.twig' with {prix: evenement.prix} only %}
+                    <span class="text-body-secondary fs-6">{{ 'evenement.par_place'|trans }}</span>
+                </li>
+            </ul>
+
+            {# Places restantes : traduction conditionnée (ICU) selon 0, 1 ou plusieurs places #}
+            <p class="fs-5">
+                <span class="badge {{ places_restantes > 0 ? 'text-bg-success' : 'text-bg-danger' }}">
+                    {{ 'evenement.places_restantes'|trans({places: places_restantes}) }}
+                </span>
+                <span class="text-body-secondary fs-6 ms-1">
+                    {{ 'evenement.sur_total'|trans({total: evenement.nbPlaces}) }}
+                </span>
+            </p>
+
+            {# Invitation à se connecter pour réserver #}
+            {% if not is_granted('IS_AUTHENTICATED') and not evenement.passe and places_restantes > 0 %}
+                <div class="alert alert-light border">
+                    <a href="{{ path('app_login') }}">{{ 'nav.connexion'|trans }}</a>
+                    {{ 'evenement.connexion_pour_reserver'|trans }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <section class="mt-4">
+        <h2 class="h4">{{ 'evenement.description'|trans }}</h2>
+        <p class="lh-lg">{{ evenement.description|nl2br }}</p>
+    </section>
+
+    <a href="{{ path('app_home') }}" class="btn btn-outline-secondary mt-2">← {{ 'action.retour_liste'|trans }}</a>
+{% endblock %}
