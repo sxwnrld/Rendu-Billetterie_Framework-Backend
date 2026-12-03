@@ -1,1 +1,45 @@
-# Rendu-Billetterie_Framework-Backend
+# Billetterie d'événements
+
+Plateforme de réservation d'événements (concerts, conférences, spectacles, ateliers…) réalisée avec Symfony 7.4.
+
+## Membres
+
+- swnnn768
+
+## Prérequis
+
+- PHP 8.2 ou supérieur, avec les extensions `intl`, `fileinfo`, `pdo_mysql` et `zip`
+- Composer
+- MySQL 8
+- Symfony CLI (facultatif)
+
+## Installation
+
+```bash
+git clone https://github.com/sxwnrld/Framework-Backend_Billetterie.git
+cd Framework-Backend_Billetterie
+composer install
+```
+
+Dupliquer le fichier `.env` en le renommant `.env.local`, puis y renseigner l'accès à la base de données :
+
+```dotenv
+DATABASE_URL="mysql://utilisateur:motdepasse@127.0.0.1:3306/billetterie?serverVersion=8.0.32&charset=utf8mb4"
+```
+
+Créer la base de données et exécuter les migrations :
+
+```bash
+php bin/console d:d:c
+php bin/console d:m:m
+```
+
+Lancer le serveur :
+
+```bash
+symfony serve -d
+```
+
+## Langues
+
+L'application est disponible en français (par défaut) et en anglais.
