@@ -32,7 +32,7 @@ class EvenementRepository extends ServiceEntityRepository
             ->join('e.categorie', 'c')
             ->where('e.dateEvenement >= :maintenant')
             ->setParameter('maintenant', new \DateTimeImmutable())
-            ->orderBy('e.dateEvenement', 'ASC');
+            ->orderBy('e.dateEvenement', \SortDirection::Ascending);
 
         if (null !== $categorie) {
             $qb->andWhere('e.categorie = :categorie')
@@ -54,7 +54,7 @@ class EvenementRepository extends ServiceEntityRepository
             ->join('e.reservations', 'r', 'WITH', 'r.etat = true')
             ->groupBy('e.id')
             ->having('SUM(r.nbPlaces) >= e.nbPlaces')
-            ->orderBy('e.dateEvenement', 'ASC')
+            ->orderBy('e.dateEvenement', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

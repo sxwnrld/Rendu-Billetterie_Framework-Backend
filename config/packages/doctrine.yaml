@@ -13,6 +13,10 @@ doctrine:
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
+        # Les entités des URL sont trouvées par leur {id} (ou avec #[MapEntity]),
+        # sans deviner les autres paramètres de route
+        controller_resolver:
+            auto_mapping: false
         mappings:
             App:
                 type: attribute

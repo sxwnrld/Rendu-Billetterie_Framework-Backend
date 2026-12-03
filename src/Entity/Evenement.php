@@ -72,7 +72,7 @@ class Evenement
      * @var Collection<int, Reservation>
      */
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'evenement', orphanRemoval: true)]
-    #[ORM\OrderBy(['dateReservation' => 'DESC'])]
+    #[ORM\OrderBy(['dateReservation' => \SortDirection::Descending])]
     private Collection $reservations;
 
     public function __construct()

@@ -50,7 +50,7 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
             ->andWhere('u.dateInscription < :fin')
             ->setParameter('debut', $debut)
             ->setParameter('fin', $fin)
-            ->orderBy('u.dateInscription', 'DESC')
+            ->orderBy('u.dateInscription', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }

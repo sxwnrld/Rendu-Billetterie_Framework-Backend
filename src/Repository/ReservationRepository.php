@@ -33,7 +33,7 @@ class ReservationRepository extends ServiceEntityRepository
             ->join('r.evenement', 'e')
             ->where('r.utilisateur = :utilisateur')
             ->setParameter('utilisateur', $utilisateur)
-            ->orderBy('r.dateReservation', 'DESC')
+            ->orderBy('r.dateReservation', \SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }
@@ -50,8 +50,8 @@ class ReservationRepository extends ServiceEntityRepository
             ->join('r.utilisateur', 'u')
             ->where('r.evenement = :evenement')
             ->setParameter('evenement', $evenement)
-            ->orderBy('u.nom', 'ASC')
-            ->addOrderBy('u.prenom', 'ASC')
+            ->orderBy('u.nom', \SortDirection::Ascending)
+            ->addOrderBy('u.prenom', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

@@ -26,7 +26,7 @@ class CategorieRepository extends ServiceEntityRepository
     public function findAllOrdered(): array
     {
         return $this->createQueryBuilder('c')
-            ->orderBy('c.nom', 'ASC')
+            ->orderBy('c.nom', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
