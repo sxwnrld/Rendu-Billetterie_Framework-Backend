@@ -16,8 +16,8 @@ Plateforme de réservation d'événements (concerts, conférences, spectacles, a
 ## Installation
 
 ```bash
-git clone https://github.com/sxwnrld/Framework-Backend_Billetterie.git
-cd Framework-Backend_Billetterie
+git clone https://github.com/sxwnrld/Rendu-Billetterie_Framework-Backend.git
+cd Rendu-Billetterie_Framework-Backend
 composer install
 ```
 
@@ -48,11 +48,19 @@ Comptes de démonstration (mot de passe : `Password123`) :
 | admin@billetterie.fr        | ROLE_ADMIN         |
 | superadmin@billetterie.fr   | ROLE_SUPER_ADMIN   |
 
-Lancer le serveur :
+Lancer le serveur, avec la Symfony CLI :
 
 ```bash
 symfony serve -d
 ```
+
+ou avec le serveur intégré de PHP :
+
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+
+Le site est alors accessible sur http://127.0.0.1:8000 (redirection automatique vers `/fr/`).
 
 ## Tests
 
