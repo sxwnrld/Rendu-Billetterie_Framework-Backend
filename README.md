@@ -34,10 +34,34 @@ php bin/console d:d:c
 php bin/console d:m:m
 ```
 
+(Facultatif) Charger les données de démonstration :
+
+```bash
+php bin/console doctrine:fixtures:load
+```
+
+Comptes de démonstration (mot de passe : `Password123`) :
+
+| Email                       | Rôle               |
+|-----------------------------|--------------------|
+| user@billetterie.fr         | ROLE_USER          |
+| admin@billetterie.fr        | ROLE_ADMIN         |
+| superadmin@billetterie.fr   | ROLE_SUPER_ADMIN   |
+
 Lancer le serveur :
 
 ```bash
 symfony serve -d
+```
+
+## Tests
+
+Créer un fichier `.env.test.local` avec la même `DATABASE_URL` que `.env.local`, puis :
+
+```bash
+php bin/console d:d:c --env=test
+php bin/console d:m:m --env=test -n
+php bin/phpunit
 ```
 
 ## Langues
