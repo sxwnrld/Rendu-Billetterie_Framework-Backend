@@ -103,7 +103,27 @@ class SecurityControllerTest extends WebTestCase
             '_password' => 'mauvais',
         ]);
         $this->client->followRedirect();
-        self::assertSelectorExists('.alert-danger');
+        // Message d'erreur de Symfony, traduit grâce au domaine « security »
+        self::assertSelectorTextContains('.alert-danger', 'Identifiants invalides');
+    }
+
+    public function testInscriptionAvecUnEmailDejaUtiliseEstRefusee(): void
+    {
+        $this->creerUtilisateur('bob@example.com', 'motdepasse1');
+
+        $this->client->request('GET', '/fr/inscription');
+        $this->client->submitForm('S’inscrire', [
+            'registration_form[prenom]' => 'Robert',
+            'registration_form[nom]' => 'Durand',
+            'registration_form[email]' => 'bob@example.com',
+            'registration_form[plainPassword][first]' => 'motdepasse1',
+            'registration_form[plainPassword][second]' => 'motdepasse1',
+        ]);
+
+        // Contrainte UniqueEntity : aucun second compte n'est créé
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('body', 'Un compte existe déjà avec cette adresse email.');
+        self::assertCount(1, static::getContainer()->get(UtilisateurRepository::class)->findBy(['email' => 'bob@example.com']));
     }
 
     private function creerUtilisateur(string $email, string $motDePasse): Utilisateur

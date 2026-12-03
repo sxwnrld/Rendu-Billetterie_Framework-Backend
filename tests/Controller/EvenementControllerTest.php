@@ -88,6 +88,26 @@ class EvenementControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testRacineRedirigeVersLAccueilEnFrancais(): void
+    {
+        $this->client->request('GET', '/');
+        self::assertResponseRedirects('/fr/');
+    }
+
+    public function testChangementDeLangueConserveLaPageEtLeFiltre(): void
+    {
+        $this->creerEvenement('Atelier poterie', '+6 days', $this->atelier);
+
+        $crawler = $this->client->request('GET', '/fr/?categorie='.$this->atelier->getId());
+        self::assertSelectorTextContains('h1', 'Événements à venir');
+
+        // Le lien « English » du menu pointe vers la même page, avec le même filtre
+        $this->client->click($crawler->selectLink('English')->link());
+        self::assertSelectorTextContains('h1', 'Upcoming events');
+        self::assertSame('/en/', $this->client->getRequest()->getPathInfo());
+        self::assertSame((string) $this->atelier->getId(), $this->client->getRequest()->query->get('categorie'));
+    }
+
     private function creerEvenement(string $titre, string $quand, Categorie $categorie, int $places = 50): Evenement
     {
         $evenement = (new Evenement())
