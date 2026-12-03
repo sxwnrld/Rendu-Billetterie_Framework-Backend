@@ -4,7 +4,7 @@ Plateforme de réservation d'événements (concerts, conférences, spectacles, a
 
 ## Membres
 
-- swnnn768
+Projet réalisé individuellement par [sxwnrld](https://github.com/sxwnrld).
 
 ## Prérequis
 
