@@ -1,3 +1,23 @@
-body {
-    background-color: skyblue;
+/* Styles personnalisés de l'application */
+
+/* Affiche d'un événement dans les cartes de la page d'accueil */
+.affiche-carte {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Emplacement affiché lorsqu'un événement n'a pas d'affiche */
+.affiche-vide {
+    height: 220px;
+    background: linear-gradient(135deg, #343a40, #6c757d);
+    font-size: 3rem;
+}
+
+/* Les cartes cliquables se soulèvent légèrement au survol */
+.carte-evenement {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.carte-evenement:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
 }

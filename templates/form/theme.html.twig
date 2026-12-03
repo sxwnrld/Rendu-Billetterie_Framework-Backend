@@ -1,0 +1,26 @@
+{#
+    Thème de formulaire de l'application.
+    Il reprend le thème Bootstrap 5 de Symfony et le personnalise :
+    - astérisque rouge sur les champs obligatoires,
+    - erreurs affichées avec une icône.
+#}
+{% extends 'bootstrap_5_layout.html.twig' %}
+
+{# Libellé : ajoute une astérisque aux champs obligatoires #}
+{% block form_label_content -%}
+    {{- parent() -}}
+    {%- if required and label is not same as(false) -%}
+        <span class="text-danger ms-1" aria-hidden="true">*</span>
+    {%- endif -%}
+{%- endblock form_label_content %}
+
+{# Erreurs : liste avec une icône d'avertissement #}
+{% block form_error_message -%}
+    <span class="me-1" aria-hidden="true">&#9888;</span>{{ error.message }}
+{%- endblock form_error_message %}
+
+{# Bouton d'envoi : style principal par défaut #}
+{% block submit_widget -%}
+    {%- set attr = attr|merge({class: (attr.class|default('btn-primary'))|trim}) -%}
+    {{- parent() -}}
+{%- endblock submit_widget %}

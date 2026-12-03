@@ -1,0 +1,41 @@
+{# Barre de navigation : les liens affichés dépendent du rôle de l'internaute #}
+{% set route = app.request.attributes.get('_route') %}
+{% set route_params = app.request.attributes.get('_route_params', {}) %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ path('app_home') }}">🎟️ {{ 'app.nom'|trans }}</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false" aria-label="{{ 'nav.menu'|trans }}">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu-principal">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">{{ 'nav.accueil'|trans }}</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                {# Sélecteur de langue : recharge la page courante dans l'autre langue #}
+                {% if route %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ app.request.locale|upper }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            {% for locale in ['fr', 'en'] %}
+                                <li>
+                                    <a class="dropdown-item {{ app.request.locale == locale ? 'active' }}"
+                                       href="{{ path(route, route_params|merge(app.request.query.all)|merge({_locale: locale})) }}">
+                                        {{ ('langue.' ~ locale)|trans }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

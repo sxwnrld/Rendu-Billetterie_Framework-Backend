@@ -1,0 +1,20 @@
+# Traductions françaises de l'interface (format ICU)
+app:
+    nom: Billetterie
+
+langue:
+    fr: Français
+    en: English
+
+nav:
+    menu: Ouvrir le menu
+    accueil: Accueil
+
+action:
+    fermer: Fermer
+
+footer:
+    texte: "© {annee} Billetterie — réservez vos événements en ligne"
+
+accueil:
+    titre: Événements à venir

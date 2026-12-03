@@ -1,0 +1,9 @@
+{# Affichage des messages flash : la clé de traduction est stockée, le texte est traduit ici #}
+{% for type, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="alert alert-{{ type == 'error' ? 'danger' : type }} alert-dismissible fade show" role="alert">
+            {{ message|trans }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ 'action.fermer'|trans }}"></button>
+        </div>
+    {% endfor %}
+{% endfor %}

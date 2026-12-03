@@ -1,5 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
+    # Thème de formulaire de l'application (basé sur Bootstrap 5)
+    form_themes: ['form/theme.html.twig']
 
 when@test:
     twig:

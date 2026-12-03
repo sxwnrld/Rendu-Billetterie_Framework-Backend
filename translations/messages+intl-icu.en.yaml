@@ -1,0 +1,20 @@
+# English translations of the interface (ICU format)
+app:
+    nom: Ticketing
+
+langue:
+    fr: Français
+    en: English
+
+nav:
+    menu: Open menu
+    accueil: Home
+
+action:
+    fermer: Close
+
+footer:
+    texte: "© {annee} Ticketing — book your events online"
+
+accueil:
+    titre: Upcoming events
