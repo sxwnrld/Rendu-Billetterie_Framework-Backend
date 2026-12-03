@@ -23,3 +23,8 @@
 /public/uploads/affiches/*
 !/public/uploads/affiches/.gitkeep
 ###< affiches uploadées ###
+
+###> éditeur ###
+/.vscode/
+/.idea/
+###< éditeur ###

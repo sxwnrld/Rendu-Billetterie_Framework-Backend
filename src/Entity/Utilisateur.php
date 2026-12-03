@@ -126,7 +126,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
-     * Identifiant visuel de l'utilisateur pour le composant Security.
+     * Identifiant unique de l'utilisateur pour le composant Security (son email).
      *
      * @see UserInterface
      */
