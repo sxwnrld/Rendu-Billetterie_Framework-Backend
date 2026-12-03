@@ -1,0 +1,18 @@
+{# Liste des catégories sous forme de pastilles ; la catégorie active est mise en évidence #}
+<nav class="mb-4" aria-label="{{ 'accueil.filtrer'|trans }}">
+    <ul class="nav nav-pills flex-wrap gap-2">
+        <li class="nav-item">
+            <a class="nav-link {{ categorie_selectionnee is null ? 'active' : 'bg-white border' }}" href="{{ path('app_home') }}">
+                {{ 'accueil.toutes_categories'|trans }}
+            </a>
+        </li>
+        {% for categorie in categories %}
+            <li class="nav-item">
+                <a class="nav-link {{ categorie_selectionnee and categorie_selectionnee.id == categorie.id ? 'active' : 'bg-white border' }}"
+                   href="{{ path('app_home', {categorie: categorie.id}) }}">
+                    {{ categorie.nom }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

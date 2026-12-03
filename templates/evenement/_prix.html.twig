@@ -1,0 +1,6 @@
+{# Prix d'une place, au format monétaire de la langue courante ; « Gratuit » si le prix est nul #}
+{% if prix == 0 %}
+    {{ 'evenement.gratuit'|trans }}
+{% else %}
+    {{ prix|format_currency('EUR') }}
+{% endif %}

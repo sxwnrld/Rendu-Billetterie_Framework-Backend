@@ -1,0 +1,17 @@
+{# Carte d'un événement : affiche, titre, date, lieu, prix et catégorie. Toute la carte est cliquable. #}
+<div class="card h-100 carte-evenement">
+    {% include 'evenement/_affiche.html.twig' with {evenement: evenement, classe: 'card-img-top affiche-carte'} only %}
+    <div class="card-body">
+        <span class="badge text-bg-secondary mb-2">{{ evenement.categorie.nom }}</span>
+        <h2 class="h5 card-title">
+            <a href="#" class="stretched-link text-decoration-none text-reset">{{ evenement.titre }}</a>
+        </h2>
+        <p class="card-text small text-body-secondary mb-1">
+            📅 {{ evenement.dateEvenement|format_datetime('full', 'short') }}
+        </p>
+        <p class="card-text small text-body-secondary mb-0">📍 {{ evenement.lieu }}</p>
+    </div>
+    <div class="card-footer bg-transparent fw-bold">
+        {% include 'evenement/_prix.html.twig' with {prix: evenement.prix} only %}
+    </div>
+</div>

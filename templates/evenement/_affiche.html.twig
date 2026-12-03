@@ -1,0 +1,7 @@
+{# Affiche d'un événement, ou un visuel de remplacement s'il n'en a pas #}
+{% if evenement.affiche %}
+    <img src="{{ asset(affiches_chemin_web ~ '/' ~ evenement.affiche) }}" class="{{ classe }}"
+         alt="{{ 'evenement.affiche_de'|trans({titre: evenement.titre}) }}">
+{% else %}
+    <div class="{{ classe }} affiche-vide d-flex align-items-center justify-content-center text-white">🎟️</div>
+{% endif %}

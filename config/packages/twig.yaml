@@ -2,6 +2,9 @@ twig:
     file_name_pattern: '*.twig'
     # Thème de formulaire de l'application (basé sur Bootstrap 5)
     form_themes: ['form/theme.html.twig']
+    # Variables accessibles dans toutes les vues
+    globals:
+        affiches_chemin_web: '%affiches_chemin_web%'
 
 when@test:
     twig:

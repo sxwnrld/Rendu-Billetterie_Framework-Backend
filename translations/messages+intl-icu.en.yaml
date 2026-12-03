@@ -25,6 +25,14 @@ footer:
 
 accueil:
     titre: Upcoming events
+    nb_evenements: "{nb, plural, =0 {no events} one {# event} other {# events}}"
+    aucun_evenement: No upcoming events at the moment.
+    filtrer: Filter by category
+    toutes_categories: All
+
+evenement:
+    affiche_de: "Poster for “{titre}”"
+    gratuit: Free
 
 connexion:
     titre: Log in

@@ -18,3 +18,8 @@
 /public/assets/
 /assets/vendor/
 ###< symfony/asset-mapper ###
+
+###> affiches uploadées ###
+/public/uploads/affiches/*
+!/public/uploads/affiches/.gitkeep
+###< affiches uploadées ###

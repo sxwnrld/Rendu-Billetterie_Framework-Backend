@@ -25,6 +25,14 @@ footer:
 
 accueil:
     titre: Événements à venir
+    nb_evenements: "{nb, plural, =0 {aucun événement} one {# événement} other {# événements}}"
+    aucun_evenement: Aucun événement à venir pour le moment.
+    filtrer: Filtrer par catégorie
+    toutes_categories: Toutes
+
+evenement:
+    affiche_de: "Affiche de « {titre} »"
+    gratuit: Gratuit
 
 connexion:
     titre: Connexion
