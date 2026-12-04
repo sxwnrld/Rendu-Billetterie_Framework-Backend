@@ -143,3 +143,16 @@ champ:
     categorie: Category
     categorie_choix: Choose a category
     nom: Name
+
+super_admin:
+    complets: Sold-out events
+    inscrits: Signed up today
+    heure: Sign-up time
+
+erreur:
+    titre_403: Access denied
+    texte_403: You do not have permission to access this page.
+    titre_404: Page not found
+    texte_404: The page you requested does not exist or has been removed.
+    titre_500: Server error
+    texte_500: An unexpected error occurred. Please try again in a moment.

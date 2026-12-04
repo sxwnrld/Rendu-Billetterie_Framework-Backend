@@ -143,3 +143,16 @@ champ:
     categorie: Catégorie
     categorie_choix: Choisir une catégorie
     nom: Nom
+
+super_admin:
+    complets: Événements complets
+    inscrits: Inscrits aujourd’hui
+    heure: Heure d’inscription
+
+erreur:
+    titre_403: Accès refusé
+    texte_403: Vous n’avez pas les droits nécessaires pour accéder à cette page.
+    titre_404: Page introuvable
+    texte_404: La page demandée n’existe pas ou a été supprimée.
+    titre_500: Erreur du serveur
+    texte_500: Une erreur inattendue est survenue. Réessayez dans quelques instants.
