@@ -45,11 +45,31 @@
                 </span>
             </p>
 
-            {# Invitation à se connecter pour réserver #}
-            {% if not is_granted('IS_AUTHENTICATED') and not evenement.passe and places_restantes > 0 %}
+            {# Réservation : formulaire, ou message si elle n'est pas possible #}
+            {% if evenement.passe %}
+                <div class="alert alert-secondary">{{ 'reservation.passe'|trans }}</div>
+            {% elseif places_restantes == 0 %}
+                <div class="alert alert-danger">{{ 'reservation.complet'|trans }}</div>
+            {% elseif formulaire_reservation %}
+                <div class="card card-body bg-white">
+                    <h2 class="h5">{{ 'reservation.titre'|trans }}</h2>
+                    {{ form_start(formulaire_reservation, {attr: {novalidate: 'novalidate'}}) }}
+                        {{ form_row(formulaire_reservation.nbPlaces) }}
+                        <button type="submit" class="btn btn-primary">{{ 'reservation.bouton'|trans }}</button>
+                    {{ form_end(formulaire_reservation) }}
+                </div>
+            {% else %}
                 <div class="alert alert-light border">
                     <a href="{{ path('app_login') }}">{{ 'nav.connexion'|trans }}</a>
                     {{ 'evenement.connexion_pour_reserver'|trans }}
+                </div>
+            {% endif %}
+
+            {# Administration : modification et suppression #}
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="d-flex gap-2 mt-3">
+                    <a href="{{ path('admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-outline-primary">{{ 'action.modifier'|trans }}</a>
+                    {% include 'admin/_supprimer.html.twig' with {route: 'admin_evenement_delete', id: evenement.id} only %}
                 </div>
             {% endif %}
         </div>
