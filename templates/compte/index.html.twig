@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'compte.titre'|trans }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3">{{ 'compte.titre'|trans }}</h1>
+                <p class="text-body-secondary small mb-4">
+                    {{ 'compte.inscrit_le'|trans({date: app.user.dateInscription|format_date('long')}) }}
+                </p>
+
+                {{ form_start(formulaire, {attr: {novalidate: 'novalidate'}}) }}
+                    <div class="row">
+                        <div class="col-sm-6">{{ form_row(formulaire.prenom) }}</div>
+                        <div class="col-sm-6">{{ form_row(formulaire.nom) }}</div>
+                    </div>
+                    {{ form_row(formulaire.email) }}
+                    <button type="submit" class="btn btn-primary">{{ 'action.enregistrer'|trans }}</button>
+                {{ form_end(formulaire) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
