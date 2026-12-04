@@ -1,0 +1,8 @@
+{# Page d'erreur 403 personnalisée #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'erreur.titre_403'|trans }}{% endblock %}
+
+{% block body %}
+    {% include 'bundles/TwigBundle/Exception/_erreur.html.twig' with {code: 403} only %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{# Contenu commun des pages d'erreur #}
+<div class="text-center py-5">
+    <p class="display-1 fw-bold text-body-secondary">{{ code }}</p>
+    <h1 class="h3">{{ ('erreur.titre_' ~ code)|trans }}</h1>
+    <p class="text-body-secondary">{{ ('erreur.texte_' ~ code)|trans }}</p>
+    <a href="{{ path('app_home') }}" class="btn btn-primary mt-2">{{ 'action.retour_liste'|trans }}</a>
+</div>
