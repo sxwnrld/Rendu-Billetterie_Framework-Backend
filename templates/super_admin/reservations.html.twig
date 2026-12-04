@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.reservations'|trans }} – {{ evenement.titre }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-1">{{ 'admin.reservations'|trans }}</h1>
+    <p class="text-body-secondary mb-4">{{ evenement.titre }} — {{ 'evenement.places_restantes'|trans({places: evenement.placesRestantes}) }}</p>
+    {% if reservations is empty %}
+        <div class="alert alert-info">{{ 'admin.aucun'|trans }}</div>
+    {% else %}
+        <table class="table bg-white align-middle">
+            <thead><tr><th>{{ 'utilisateur.nom'|trans }}</th><th class="text-end">{{ 'mes_reservations.places'|trans }}</th><th>{{ 'mes_reservations.reservee_le'|trans }}</th><th>{{ 'mes_reservations.etat'|trans }}</th></tr></thead>
+            <tbody>
+                {% for reservation in reservations %}
+                    <tr class="{{ reservation.etat ? '' : 'text-body-secondary' }}">
+                        <td>{{ reservation.utilisateur.nomComplet }}</td>
+                        <td class="text-end">{{ reservation.nbPlaces }}</td>
+                        <td>{{ reservation.dateReservation|format_datetime('medium', 'short') }}</td>
+                        <td>{{ (reservation.etat ? 'mes_reservations.confirmee' : 'mes_reservations.annulee')|trans }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

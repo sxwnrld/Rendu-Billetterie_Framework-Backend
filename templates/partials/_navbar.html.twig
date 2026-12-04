@@ -22,12 +22,17 @@
                 {# Menu d'administration, réservé aux administrateurs #}
                 {% if is_granted('ROLE_ADMIN') %}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ route starts with 'admin_' ? 'active' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {{ route starts with 'admin_' or route starts with 'super_admin_' ? 'active' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             {{ 'nav.administration'|trans }}
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="{{ path('admin_evenement_index') }}">{{ 'nav.admin_evenements'|trans }}</a></li>
                             <li><a class="dropdown-item" href="{{ path('admin_categorie_index') }}">{{ 'nav.admin_categories'|trans }}</a></li>
+                            {% if is_granted('ROLE_SUPER_ADMIN') %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ path('super_admin_complets') }}">{{ 'super_admin.complets'|trans }}</a></li>
+                                <li><a class="dropdown-item" href="{{ path('super_admin_inscrits') }}">{{ 'super_admin.inscrits'|trans }}</a></li>
+                            {% endif %}
                         </ul>
                     </li>
                 {% endif %}

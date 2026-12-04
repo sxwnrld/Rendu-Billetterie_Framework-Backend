@@ -32,6 +32,9 @@
                             <td class="text-end">{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
                             <td class="text-end">{% include 'evenement/_prix.html.twig' with {prix: evenement.prix} only %}</td>
                             <td class="text-end text-nowrap">
+                                {% if is_granted('ROLE_SUPER_ADMIN') %}
+                                    <a href="{{ path('super_admin_reservations', {id: evenement.id}) }}" class="btn btn-sm btn-outline-secondary">{{ 'admin.reservations'|trans }}</a>
+                                {% endif %}
                                 <a href="{{ path('admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-sm btn-outline-primary">{{ 'action.modifier'|trans }}</a>
                                 {% include 'admin/_supprimer.html.twig' with {route: 'admin_evenement_delete', id: evenement.id, petit: true} only %}
                             </td>

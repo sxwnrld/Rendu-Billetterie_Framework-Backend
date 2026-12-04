@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'super_admin.inscrits'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">{{ 'super_admin.inscrits'|trans }}</h1>
+    {% if utilisateurs is empty %}
+        <div class="alert alert-info">{{ 'admin.aucun'|trans }}</div>
+    {% else %}
+        <table class="table bg-white align-middle">
+            <thead><tr><th>{{ 'utilisateur.nom'|trans }}</th><th>{{ 'utilisateur.email'|trans }}</th><th>{{ 'super_admin.heure'|trans }}</th></tr></thead>
+            <tbody>
+                {% for utilisateur in utilisateurs %}
+                    <tr>
+                        <td>{{ utilisateur.nomComplet }}</td>
+                        <td>{{ utilisateur.email }}</td>
+                        <td>{{ utilisateur.dateInscription|format_time('short') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
