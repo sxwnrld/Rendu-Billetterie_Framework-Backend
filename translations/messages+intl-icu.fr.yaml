@@ -12,6 +12,11 @@ nav:
     connexion: Connexion
     inscription: Inscription
     deconnexion: Déconnexion
+    mes_reservations: Mes réservations
+    mon_compte: Mon compte
+    administration: Administration
+    admin_evenements: Événements
+    admin_categories: Catégories
 
 role:
     admin: Admin
@@ -20,6 +25,12 @@ role:
 action:
     fermer: Fermer
     retour_liste: Retour aux événements
+    enregistrer: Enregistrer
+    ajouter: Ajouter
+    modifier: Modifier
+    supprimer: Supprimer
+    annuler: Annuler
+    confirmer_suppression: Supprimer définitivement cet élément ?
 
 footer:
     texte: "© {annee} Billetterie — réservez vos événements en ligne"
@@ -67,3 +78,68 @@ flash:
         succes: Bienvenue ! Votre compte a bien été créé.
     formulaire:
         erreur: Le formulaire contient des erreurs, merci de les corriger.
+    csrf: "Action refusée : le jeton de sécurité est invalide. Réessayez."
+    reservation:
+        succes: Votre réservation est enregistrée.
+        annulee: Votre réservation a été annulée.
+        non_annulable: Cette réservation ne peut plus être annulée.
+    compte:
+        succes: Votre profil a été mis à jour.
+    evenement:
+        cree: L’événement a été créé.
+        modifie: L’événement a été modifié.
+        supprime: L’événement a été supprimé.
+    categorie:
+        creee: La catégorie a été créée.
+        modifiee: La catégorie a été modifiée.
+        supprimee: La catégorie a été supprimée.
+        utilisee: Cette catégorie contient des événements, elle ne peut pas être supprimée.
+
+reservation:
+    titre: Réserver
+    nb_places: Nombre de places
+    bouton: Réserver
+    complet: Cet événement est complet.
+    passe: Cet événement est passé, les réservations sont fermées.
+
+mes_reservations:
+    titre: Mes réservations
+    aucune: Vous n’avez encore aucune réservation.
+    evenement: Événement
+    date: Date
+    places: Places
+    montant: Montant
+    reservee_le: Réservée le
+    etat: État
+    confirmee: Confirmée
+    annulee: Annulée
+    confirmer_annulation: Annuler cette réservation ?
+
+compte:
+    titre: Mon compte
+    inscrit_le: "Inscrit depuis le {date}"
+
+admin:
+    evenements: Gestion des événements
+    categories: Gestion des catégories
+    nouvel_evenement: Nouvel événement
+    modifier_evenement: Modifier l’événement
+    nouvelle_categorie: Nouvelle catégorie
+    modifier_categorie: Modifier la catégorie
+    reservations: Réservations
+    aucun: Aucun élément pour le moment.
+    affiche_actuelle: Affiche actuelle
+
+# Libellés des champs des formulaires d'administration
+champ:
+    titre: Titre
+    description: Description
+    date: Date et heure
+    lieu: Lieu
+    nb_places: Nombre de places
+    prix: Prix (€)
+    affiche: Affiche
+    affiche_aide: Image JPEG, PNG ou WebP, 2 Mo maximum. Laisser vide pour garder l’affiche actuelle.
+    categorie: Catégorie
+    categorie_choix: Choisir une catégorie
+    nom: Nom

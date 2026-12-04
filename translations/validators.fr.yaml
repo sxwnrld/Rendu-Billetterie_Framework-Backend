@@ -27,11 +27,15 @@ evenement:
         positive_or_zero: Le prix ne peut pas être négatif.
     categorie:
         not_null: Veuillez choisir une catégorie.
+    affiche:
+        max_size: L’affiche ne doit pas dépasser {{ limit }} {{ suffix }}.
+        mime_types: L’affiche doit être une image JPEG, PNG ou WebP.
 
 reservation:
     nb_places:
         not_null: Indiquez le nombre de places à réserver.
         positive: Vous devez réserver au moins une place.
+        max: "Il ne reste que {{ compared_value }} place(s) pour cet événement."
 
 utilisateur:
     nom:

@@ -12,6 +12,11 @@ nav:
     connexion: Log in
     inscription: Sign up
     deconnexion: Log out
+    mes_reservations: My bookings
+    mon_compte: My account
+    administration: Administration
+    admin_evenements: Events
+    admin_categories: Categories
 
 role:
     admin: Admin
@@ -20,6 +25,12 @@ role:
 action:
     fermer: Close
     retour_liste: Back to events
+    enregistrer: Save
+    ajouter: Add
+    modifier: Edit
+    supprimer: Delete
+    annuler: Cancel
+    confirmer_suppression: Permanently delete this item?
 
 footer:
     texte: "© {annee} Ticketing — book your events online"
@@ -67,3 +78,68 @@ flash:
         succes: Welcome! Your account has been created.
     formulaire:
         erreur: The form contains errors, please correct them.
+    csrf: "Action refused: the security token is invalid. Please try again."
+    reservation:
+        succes: Your booking has been saved.
+        annulee: Your booking has been cancelled.
+        non_annulable: This booking can no longer be cancelled.
+    compte:
+        succes: Your profile has been updated.
+    evenement:
+        cree: The event has been created.
+        modifie: The event has been updated.
+        supprime: The event has been deleted.
+    categorie:
+        creee: The category has been created.
+        modifiee: The category has been updated.
+        supprimee: The category has been deleted.
+        utilisee: This category still contains events, it cannot be deleted.
+
+reservation:
+    titre: Book
+    nb_places: Number of seats
+    bouton: Book
+    complet: This event is sold out.
+    passe: This event is over, bookings are closed.
+
+mes_reservations:
+    titre: My bookings
+    aucune: You have no bookings yet.
+    evenement: Event
+    date: Date
+    places: Seats
+    montant: Amount
+    reservee_le: Booked on
+    etat: Status
+    confirmee: Confirmed
+    annulee: Cancelled
+    confirmer_annulation: Cancel this booking?
+
+compte:
+    titre: My account
+    inscrit_le: "Member since {date}"
+
+admin:
+    evenements: Manage events
+    categories: Manage categories
+    nouvel_evenement: New event
+    modifier_evenement: Edit event
+    nouvelle_categorie: New category
+    modifier_categorie: Edit category
+    reservations: Bookings
+    aucun: Nothing here yet.
+    affiche_actuelle: Current poster
+
+# Admin form field labels
+champ:
+    titre: Title
+    description: Description
+    date: Date and time
+    lieu: Venue
+    nb_places: Number of seats
+    prix: Price (€)
+    affiche: Poster
+    affiche_aide: JPEG, PNG or WebP image, 2 MB max. Leave empty to keep the current poster.
+    categorie: Category
+    categorie_choix: Choose a category
+    nom: Name

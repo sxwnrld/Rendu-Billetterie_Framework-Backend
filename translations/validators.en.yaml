@@ -27,11 +27,15 @@ evenement:
         positive_or_zero: The price cannot be negative.
     categorie:
         not_null: Please choose a category.
+    affiche:
+        max_size: The poster cannot be larger than {{ limit }} {{ suffix }}.
+        mime_types: The poster must be a JPEG, PNG or WebP image.
 
 reservation:
     nb_places:
         not_null: Enter the number of seats to book.
         positive: You must book at least one seat.
+        max: "Only {{ compared_value }} seat(s) left for this event."
 
 utilisateur:
     nom:
