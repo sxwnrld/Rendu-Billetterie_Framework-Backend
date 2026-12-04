@@ -147,6 +147,30 @@ class PartieUtilisateurEtAdminTest extends WebTestCase
         self::assertSelectorTextContains('.alert-danger', 'ne peut pas être supprimée');
     }
 
+    public function testPagesSuperAdminEtErreurs(): void
+    {
+        $evenement = $this->creerEvenement(2);
+        $client = $this->creerUtilisateur('client@example.com');
+        $reservation = (new Reservation())->setNbPlaces(2);
+        $client->addReservation($reservation);
+        $evenement->addReservation($reservation);
+        $this->em->persist($reservation);
+        $this->em->flush();
+
+        // Un ADMIN n'a pas accès aux pages SUPER_ADMIN : page 403 personnalisée
+        $this->client->loginUser($this->creerUtilisateur('admin@example.com', ['ROLE_ADMIN']));
+        $this->client->request('GET', '/fr/super-admin/complets');
+        self::assertResponseStatusCodeSame(403);
+
+        $this->client->loginUser($this->creerUtilisateur('super@example.com', ['ROLE_SUPER_ADMIN']));
+        $this->client->request('GET', '/fr/super-admin/complets');
+        self::assertSelectorTextContains('tbody', 'Concert test');
+        $this->client->request('GET', '/fr/super-admin/evenement/'.$evenement->getId().'/reservations');
+        self::assertSelectorTextContains('tbody', 'Test Test');
+        $this->client->request('GET', '/fr/super-admin/inscrits-aujourdhui');
+        self::assertSelectorTextContains('tbody', 'super@example.com');
+    }
+
     /** @param list<string> $roles */
     private function creerUtilisateur(string $email, array $roles = []): Utilisateur
     {
