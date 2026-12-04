@@ -14,6 +14,23 @@
                 <li class="nav-item">
                     <a class="nav-link {{ route == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">{{ 'nav.accueil'|trans }}</a>
                 </li>
+                {% if is_granted('IS_AUTHENTICATED') %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ route == 'app_mes_reservations' ? 'active' }}" href="{{ path('app_mes_reservations') }}">{{ 'nav.mes_reservations'|trans }}</a>
+                    </li>
+                {% endif %}
+                {# Menu d'administration, réservé aux administrateurs #}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{ route starts with 'admin_' ? 'active' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ 'nav.administration'|trans }}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ path('admin_evenement_index') }}">{{ 'nav.admin_evenements'|trans }}</a></li>
+                            <li><a class="dropdown-item" href="{{ path('admin_categorie_index') }}">{{ 'nav.admin_categories'|trans }}</a></li>
+                        </ul>
+                    </li>
+                {% endif %}
             </ul>
 
             <ul class="navbar-nav">
@@ -29,6 +46,9 @@
                             {% endif %}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ path('app_mes_reservations') }}">{{ 'nav.mes_reservations'|trans }}</a></li>
+                            <li><a class="dropdown-item" href="{{ path('app_mon_compte') }}">{{ 'nav.mon_compte'|trans }}</a></li>
+                            <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ path('app_logout') }}">{{ 'nav.deconnexion'|trans }}</a></li>
                         </ul>
                     </li>
