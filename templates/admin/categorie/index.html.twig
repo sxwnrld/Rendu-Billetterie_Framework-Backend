@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.categories'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">{{ 'admin.categories'|trans }}</h1>
+        <a href="{{ path('admin_categorie_new') }}" class="btn btn-primary">+ {{ 'admin.nouvelle_categorie'|trans }}</a>
+    </div>
+
+    {% if categories is empty %}
+        <div class="alert alert-info">{{ 'admin.aucun'|trans }}</div>
+    {% else %}
+        <table class="table table-hover align-middle bg-white">
+            <thead>
+                <tr>
+                    <th>{{ 'champ.nom'|trans }}</th>
+                    <th class="text-end">{{ 'nav.admin_evenements'|trans }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for categorie in categories %}
+                    <tr>
+                        <td>{{ categorie.nom }}</td>
+                        <td class="text-end">{{ categorie.evenements|length }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{{ path('admin_categorie_edit', {id: categorie.id}) }}" class="btn btn-sm btn-outline-primary">{{ 'action.modifier'|trans }}</a>
+                            {% include 'admin/_supprimer.html.twig' with {route: 'admin_categorie_delete', id: categorie.id, petit: true} only %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

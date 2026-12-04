@@ -43,6 +43,21 @@ class EvenementRepository extends ServiceEntityRepository
     }
 
     /**
+     * Tous les événements (passés compris) avec leur catégorie, du plus récent au plus ancien.
+     *
+     * @return Evenement[]
+     */
+    public function findTousParDate(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->addSelect('c')
+            ->join('e.categorie', 'c')
+            ->orderBy('e.dateEvenement', \SortDirection::Descending)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Requête personnalisée : événements complets, c'est-à-dire dont la somme
      * des places des réservations non annulées atteint le nombre de places.
      *

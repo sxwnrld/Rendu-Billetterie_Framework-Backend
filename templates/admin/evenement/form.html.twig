@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% set titre_page = evenement.id ? 'admin.modifier_evenement' : 'admin.nouvel_evenement' %}
+
+{% block title %}{{ titre_page|trans }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">{{ titre_page|trans }}</h1>
+
+                {{ form_start(formulaire, {attr: {novalidate: 'novalidate'}}) }}
+                    {{ form_row(formulaire.titre) }}
+                    {{ form_row(formulaire.description) }}
+                    <div class="row">
+                        <div class="col-md-6">{{ form_row(formulaire.dateEvenement) }}</div>
+                        <div class="col-md-6">{{ form_row(formulaire.categorie) }}</div>
+                    </div>
+                    {{ form_row(formulaire.lieu) }}
+                    <div class="row">
+                        <div class="col-md-6">{{ form_row(formulaire.nbPlaces) }}</div>
+                        <div class="col-md-6">{{ form_row(formulaire.prix) }}</div>
+                    </div>
+
+                    {# Affiche actuelle, remplacée seulement si un nouveau fichier est envoyé #}
+                    {% if evenement.affiche %}
+                        <p class="small mb-1">{{ 'admin.affiche_actuelle'|trans }}</p>
+                        {% include 'evenement/_affiche.html.twig' with {evenement: evenement, classe: 'img-thumbnail mb-3 affiche-miniature'} only %}
+                    {% endif %}
+                    {{ form_row(formulaire.affiche) }}
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">{{ 'action.enregistrer'|trans }}</button>
+                        <a href="{{ path('admin_evenement_index') }}" class="btn btn-outline-secondary">{{ 'action.annuler'|trans }}</a>
+                    </div>
+                {{ form_end(formulaire) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

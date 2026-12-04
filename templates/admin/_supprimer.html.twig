@@ -1,0 +1,6 @@
+{# Bouton de suppression : formulaire POST protégé par un jeton CSRF, avec confirmation #}
+<form method="post" action="{{ path(route, {id: id}) }}" class="d-inline"
+      onsubmit="return confirm('{{ 'action.confirmer_suppression'|trans|e('js') }}')">
+    <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ id) }}">
+    <button class="btn {{ petit|default(false) ? 'btn-sm' }} btn-outline-danger">{{ 'action.supprimer'|trans }}</button>
+</form>

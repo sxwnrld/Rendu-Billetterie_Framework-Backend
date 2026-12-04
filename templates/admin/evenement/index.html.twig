@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'admin.evenements'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">{{ 'admin.evenements'|trans }}</h1>
+        <a href="{{ path('admin_evenement_new') }}" class="btn btn-primary">+ {{ 'admin.nouvel_evenement'|trans }}</a>
+    </div>
+
+    {% if evenements is empty %}
+        <div class="alert alert-info">{{ 'admin.aucun'|trans }}</div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle bg-white">
+                <thead>
+                    <tr>
+                        <th>{{ 'champ.titre'|trans }}</th>
+                        <th>{{ 'champ.date'|trans }}</th>
+                        <th>{{ 'champ.categorie'|trans }}</th>
+                        <th class="text-end">{{ 'champ.nb_places'|trans }}</th>
+                        <th class="text-end">{{ 'champ.prix'|trans }}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evenement in evenements %}
+                        <tr class="{{ evenement.passe ? 'text-body-secondary' }}">
+                            <td><a href="{{ path('app_evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a></td>
+                            <td>{{ evenement.dateEvenement|format_datetime('medium', 'short') }}</td>
+                            <td>{{ evenement.categorie.nom }}</td>
+                            <td class="text-end">{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
+                            <td class="text-end">{% include 'evenement/_prix.html.twig' with {prix: evenement.prix} only %}</td>
+                            <td class="text-end text-nowrap">
+                                <a href="{{ path('admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-sm btn-outline-primary">{{ 'action.modifier'|trans }}</a>
+                                {% include 'admin/_supprimer.html.twig' with {route: 'admin_evenement_delete', id: evenement.id, petit: true} only %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

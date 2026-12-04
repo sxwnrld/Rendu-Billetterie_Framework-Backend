@@ -21,3 +21,9 @@
     transform: translateY(-3px);
     box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
 }
+
+/* Miniature de l'affiche dans le formulaire d'administration */
+.affiche-miniature {
+    max-height: 160px;
+    width: auto;
+}

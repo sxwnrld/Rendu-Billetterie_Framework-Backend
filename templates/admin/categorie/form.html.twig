@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% set titre_page = categorie.id ? 'admin.modifier_categorie' : 'admin.nouvelle_categorie' %}
+
+{% block title %}{{ titre_page|trans }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">{{ titre_page|trans }}</h1>
+                {{ form_start(formulaire, {attr: {novalidate: 'novalidate'}}) }}
+                    {{ form_row(formulaire.nom) }}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">{{ 'action.enregistrer'|trans }}</button>
+                        <a href="{{ path('admin_categorie_index') }}" class="btn btn-outline-secondary">{{ 'action.annuler'|trans }}</a>
+                    </div>
+                {{ form_end(formulaire) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
